@@ -1,0 +1,22 @@
+name: Build Momentum
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: flipperdevices/flipperzero-ufbt-action@v0.1
+        with:
+          app-dir: .
+          task: build
+          sdk-index-url: https://up.momentum-fw.dev/firmware/directory.json
+          sdk-channel: release
+          sdk-hw-target: f7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tagtinker-momentum
+          path: dist/*.fap
+          if-no-files-found: error
